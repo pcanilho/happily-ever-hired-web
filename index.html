@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happily Ever Hired</title>
+<meta name="description" content="Happily Ever Hired: run the recruitment desk at Ever After Placements. Match trolls, wolves and witches to impossible jobs before the rent ogre comes to collect.">
+<meta property="og:title" content="Happily Ever Hired">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Run the recruitment desk for fairytale folk. Match trolls, wolves and witches to impossible jobs before the rent ogre comes to collect.">
+<meta property="og:url" content="https://happily-ever-hired.com/">
+<meta property="og:image" content="https://happily-ever-hired.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Happily Ever Hired logo beside the witch's hut under a full moon">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/frog.png">
+<link rel="canonical" href="https://happily-ever-hired.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Jersey+10&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#16132a;--deep:#0e0c1c;--plum:#261f42;--forest:#14231d;--paper:#f0e4c8;--paper2:#dccaa0;--ink:#231c2c;--moon:#efe8d2;--brew:#8fe05a;--gold:#f2b63c;--red:#b3263a;--mute:#bdb4d2}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--moon);font:17px/1.55 Alegreya,Georgia,serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+.px,.px img{image-rendering:pixelated}
+a{color:inherit}
+h1,h2,h3{font-family:"Jersey 10",Silkscreen,monospace;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5vw,54px);color:var(--paper)}
+h3{font-size:28px}
+p{margin:0}
+.band{padding-block:clamp(44px,6vw,92px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lede{color:var(--mute);max-width:62ch;margin-top:10px}
+.lede b{color:var(--gold);font-weight:600}
+:focus-visible{outline:3px solid var(--brew);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+
+/* nav */
+.top{position:sticky;top:0;z-index:5;background:rgb(14 12 28/.9);backdrop-filter:blur(8px);border-bottom:1px solid #2d2750}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font:26px/1 "Jersey 10",monospace;text-decoration:none;color:var(--paper);white-space:nowrap}
+.brand img{flex:none;width:40px;height:40px;border-radius:50%;image-rendering:pixelated;background:#1c2a52}
+.links{display:flex;gap:18px;margin-left:auto;align-items:center;font-size:16px}
+.links a{text-decoration:none;color:var(--mute);padding:10px 0}
+.links a:hover{color:var(--paper)}
+.cta{background:var(--brew);color:#10200a!important;font-weight:600;padding:10px 16px!important;border-radius:6px;box-shadow:0 3px 0 #4c8a27}
+@media(max-width:820px){.links a:not(.cta){display:none}}
+@media(max-width:380px){.top .brand{font-size:20px;gap:8px}.top .brand img{width:34px;height:34px}}
+
+/* hero */
+.hero{position:relative;min-height:min(92vh,780px);display:grid;align-items:center;background:#0d0b1a url(img/hero.png) 0% 50%/cover no-repeat;image-rendering:pixelated;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(13 11 26/.94) 0%,rgb(13 11 26/.72) 36%,rgb(13 11 26/0) 60%),linear-gradient(0deg,var(--night) 0%,rgb(22 19 42/0) 22%)}
+.hero .wrap{position:relative;width:100%;image-rendering:auto}
+.hero .logo{width:min(470px,86%);height:auto;image-rendering:pixelated;filter:drop-shadow(0 8px 0 rgb(0 0 0/.45))}
+.hero .tag{font:14px/1.4 Silkscreen,monospace;color:var(--paper2);margin-top:14px}
+.hero .pitch{font-size:clamp(19px,2vw,22px);max-width:31ch;margin:16px 0 26px}
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+.status{margin-top:14px;font-size:15px;color:var(--mute)}
+.status b{color:var(--brew);font-weight:600}
+.plats{list-style:none;display:none;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:22px 0 0;padding:0;animation:up .7s .5s ease-out both}
+@media(max-width:700px){.plats{display:flex}}
+.plats .lbl{font:13px/1 Silkscreen,monospace;color:var(--paper2);margin-right:4px;text-transform:uppercase}
+.plats a{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 13px;border-radius:999px;background:rgb(13 11 26/.6);border:1px solid rgb(255 255 255/.18);color:var(--paper);text-decoration:none;font-size:16px}
+.plats a:hover{border-color:var(--gold)}
+.plats svg{width:17px;height:17px;fill:currentColor;flex:none}
+@media(max-width:700px){.hero{background-size:auto 400px;background-position:62% 0;align-items:end;padding-top:300px;min-height:0}.hero::before{background:linear-gradient(0deg,var(--night) 42%,rgb(22 19 42/0) 66%)}.stores .store:nth-child(n+2){display:none}.stores .hero .logo{width:min(330px,90%)}}
+
+/* store badges (stand-ins: the real site uses the official artwork) */
+.badge{display:inline-flex;flex-direction:column;justify-content:center;height:56px;padding:0 18px;min-width:188px;border-radius:10px;background:#000;color:#fff;text-decoration:none;border:1px solid #a6a6a6;line-height:1.1;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.badge small{font-size:13px;opacity:.9}
+.badge span{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.badge:hover{background:#1c1c1c}
+.badge.off{cursor:default}.badge.off:hover{translate:none;box-shadow:none}
+.badge.gp{padding:0;border:0;background:none;min-width:0}
+.badge.gp img{height:56px;width:188px;max-width:none;flex:none;align-self:flex-start;object-fit:contain}
+.badge.ap{flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;padding-left:14px}
+.badge.ap b{display:flex;flex-direction:column;font-weight:inherit}
+.badge .al{width:28px;height:30px;fill:#fff;flex:none}
+.badge.st img{height:21px;width:70px;max-width:none;flex:none;align-self:flex-start;object-fit:contain;margin-top:4px}
+.store{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.store i{font:13px/1 Silkscreen,monospace;font-style:normal;color:var(--mute);padding-left:4px}
+.store i.on{color:var(--brew)}
+
+/* carousel */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--plum);background:var(--plum);color:var(--paper);font-size:22px;cursor:pointer}
+.arrows button:hover{border-color:var(--gold)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:var(--plum) transparent}
+.track figure{flex:0 0 min(86%,calc((100% - 36px)/3));margin:0;scroll-snap-align:start}
+.frame{border:5px solid #e8b03c;border-radius:4px;box-shadow:0 0 0 4px #7a4814,0 18px 40px rgb(0 0 0/.5);background:#000;aspect-ratio:16/9;overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){.track figure{flex-basis:86%}}
+@media(min-width:701px){.track{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;overflow:visible}}
+.track figcaption{margin-top:12px;font:22px/1.1 "Jersey 10",monospace;color:var(--paper)}
+.track figcaption b{color:var(--gold);font-weight:400}
+
+
+/* office */
+.office{background:linear-gradient(180deg,#221b3c,var(--night))}
+.group{margin-top:30px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 5px #e8b03c,0 0 0 9px #7a4814,0 24px 50px rgb(0 0 0/.5)}
+.group img{width:100%;image-rendering:pixelated}
+
+.small{font-size:14px;color:var(--mute);margin-top:4px}
+
+
+/* platforms */
+.plat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:30px}
+.p{background:var(--plum);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.p h3{font-size:26px;color:var(--paper)}
+.p .what{color:var(--mute);font-size:16px;flex:1}
+.chip{align-self:start;font:13px/1.3 Silkscreen,monospace;padding:6px 8px;border-radius:4px;background:#3a3361;color:var(--paper)}
+.chip.on{background:var(--brew);color:#10200a}
+.p .badge{align-self:start}
+.p.mine{outline:3px solid var(--brew)}
+
+/* news + press */
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.box{max-width:760px;margin-inline:auto;background:var(--paper);color:var(--ink);border-radius:10px;padding:clamp(20px,3vw,32px)}
+.box h2{font-size:clamp(32px,4vw,44px);color:var(--ink)}
+.box .lede{color:#5a4d5e}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+input{flex:1 1 220px;height:48px;font:16px Alegreya,serif;padding:0 14px;border:2px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink)}
+button.go{height:48px;padding:0 20px;border:0;border-radius:6px;background:var(--red);color:#fff;font:600 16px Alegreya,serif;cursor:pointer;box-shadow:0 3px 0 #6c1422}
+.ok{margin-top:10px;font-weight:600;color:#2f6b14;min-height:1.5em}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.social a{border:2px solid var(--ink);border-radius:6px;padding:10px 14px;text-decoration:none;font-weight:600}
+.kit{display:flex;gap:18px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.kit .ic{width:96px;height:96px;border-radius:22px;image-rendering:pixelated;background:#1c2a52}
+.kit .lg{width:190px;height:auto;image-rendering:pixelated;background:#16132a;padding:10px;border-radius:8px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:16px 0 18px;font-size:16px}
+.facts dt{font:13px/1.6 Silkscreen,monospace;color:#7a6a58}
+.facts dd{margin:0}
+.dl{display:flex;flex-wrap:wrap;gap:10px}
+.dl a{background:var(--ink);color:var(--paper);text-decoration:none;padding:12px 16px;border-radius:6px;font-weight:600}
+
+footer{background:var(--deep);padding:32px max(5vw,16px);font-size:15px;color:var(--mute);border-top:1px solid #2d2750}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
+footer .fl{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer .fl a{padding:10px 0;color:var(--mute)}
+footer .legal{flex-basis:100%;font-size:13px;line-height:1.5}
+footer .made{display:flex;width:fit-content;margin-bottom:6px;align-items:center;gap:6px;color:inherit;text-decoration:underline;text-underline-offset:2px}
+footer .made img{width:18px;height:18px;flex:none}
+
+.dock{display:none!important}
+@media(max-width:700px){.dock.show{display:flex!important;position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:6}.dock{justify-content:center}.dock .badge{box-shadow:0 8px 24px rgb(0 0 0/.7)}body{padding-bottom:84px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---- motion ---- */
+.hero canvas{position:absolute;inset:-18% 0 0;width:100%;height:118%;object-fit:cover;object-position:0% 50%;image-rendering:pixelated}
+.hero::before{z-index:1}.hero .wrap{z-index:2}
+.hero .logo{animation:drop .8s cubic-bezier(.2,1.5,.4,1) both}
+.hero .tag,.hero .pitch{animation:up .7s .25s ease-out both}
+.stores{animation:up .7s .4s ease-out both}
+@keyframes drop{from{translate:0 -40px;opacity:0}}
+@keyframes up{from{translate:0 18px;opacity:0}}
+.badge,.cta,.arrows button,.dl a,.social a,button.go{transition:translate .15s ease-out,box-shadow .15s,background .15s}
+.badge:hover,.dl a:hover,.social a:hover,button.go:hover{translate:0 -3px;box-shadow:0 6px 16px rgb(0 0 0/.35)}
+.badge:active,button.go:active{translate:0 1px}
+.frame{cursor:zoom-in}
+dialog#lb{padding:0;border:5px solid #e8b03c;border-radius:6px;background:#000;max-width:min(96vw,1400px);width:100%}
+dialog#lb::backdrop{background:rgb(8 6 16/.85)}
+dialog#lb img{width:100%;image-rendering:pixelated}
+#lbx{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgb(13 11 26/.8);color:#fff;font-size:20px;cursor:pointer}
+::view-transition-group(*){animation-duration:.35s}
+@supports (animation-timeline:scroll()){
+ .hero{view-timeline:--hero block}
+ .hero canvas{animation:par linear both;animation-timeline:--hero;animation-range:exit-crossing 0% exit-crossing 100%}
+ @keyframes par{from{transform:translateY(0)}to{transform:translateY(45%)}}
+ .top{animation:solid linear both;animation-timeline:scroll(root);animation-range:0 240px}
+ @keyframes solid{from{background:rgb(14 12 28/.55)}to{background:rgb(14 12 28/.94)}}
+}
+@supports (animation-timeline:view()){
+ .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ @keyframes rv{from{opacity:0;transform:translateY(48px)}}
+}
+@media(max-width:700px){.hero canvas{inset:0 0 auto;height:400px;object-position:62% 0}.hero{background-image:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+
+
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#start"><img src="img/frog.png" alt="">Happily Ever Hired</a>
+<nav class="links" aria-label="Main">
+<a class="cta" href="#play">Get the game</a>
+</nav>
+</div>
+</header>
+
+<section class="hero band" id="start">
+<canvas id="scene" width="640" height="360" aria-hidden="true"></canvas>
+<div class="wrap">
+<h1><img class="logo" src="img/logo.png" alt="Happily Ever Hired" width="1031" height="441"></h1>
+<p class="tag">Ever After Placements Ltd. est. once upon a time</p>
+<p class="pitch">Run the recruitment desk for fairytale folk. Match trolls, wolves and witches to impossible jobs before the rent ogre comes to collect.</p>
+<div class="stores" id="heroStores"></div>
+<ul class="plats" id="heroPlats" aria-label="Platforms"></ul>
+</div>
+</section>
+
+<section class="band" id="screens">
+<div class="wrap">
+<div class="head">
+<div class="rv"><h2>A peek through the window</h2><p class="lede">Your first week at Ever After Placements. What could possibly go wrong?</p></div>
+</div>
+<div class="track" id="track" tabindex="0" aria-label="Screenshots"></div>
+</div>
+</section>
+
+<section class="band office" id="office">
+<div class="wrap">
+<h2 class="rv">Meet the office</h2>
+<p class="lede rv">You're the new hire. Nobody talks about what happened to the last one.</p>
+<div class="group rv"><img src="img/cast.webp" alt="The Ever After Placements office cast posing for a group photo" width="1024" height="500"></div>
+</div>
+</section>
+
+
+<section class="band" id="play">
+<div class="wrap">
+<h2 class="rv">Where to play</h2>
+<p class="lede">Coming soon. Each button links to its store the day it opens. Saves stay on your device: the game collects no data.</p>
+<div class="plat" id="plat"></div>
+</div>
+</section>
+
+
+<footer>
+<div class="wrap">
+<a class="brand" href="#start"><img src="img/frog.png" alt="">Happily Ever Hired</a>
+<nav class="fl" aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="support.html">Support</a></nav>
+<p class="legal"><a class="made" href="https://berlenga.dev"><img src="img/berlenga.svg" alt="" width="18" height="18">Made with Berlenga</a>Apple, the App Store, iPhone, iPad and Mac are trademarks of Apple Inc. Google Play is a trademark of Google LLC. Steam is a trademark of Valve Corporation. Fairytale characters come from public domain tales.</p>
+</div>
+</footer>
+
+<div class="dock" id="dock"></div>
+<dialog id="lb" aria-label="Screenshot"><img id="lbimg" alt=""><button id="lbx" aria-label="Close">&#10005;</button></dialog>
+
+<script>
+{
+// One list drives every store button. status: live | soon. A store with no url yet shows its badge without a link.
+const stores=[
+ {id:'ios',os:'ios',small:'Coming soon to the',name:'App Store',plat:'iPhone, iPad and Mac',what:'Coming soon to the App Store.',status:'soon',url:null},
+ {id:'play',os:'android',small:'Coming soon to',name:'Google Play',plat:'Android',what:'Phones and tablets. Coming soon to Google Play.',status:'soon',url:null},
+ {id:'steam',os:'desktop',small:'Coming soon to',name:'Steam',plat:'PC',what:'Coming soon to Steam. Wishlisting opens with the store page.',status:'soon',url:null}
+];
+const ua=navigator.userAgent;
+const mine=/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'desktop';
+// Phones get their own store first. Elsewhere the list order holds (Apple asks for its badge first in a row).
+const ordered=mine==='desktop'?stores:[...stores].sort((a,b)=>(b.os===mine)-(a.os===mine));
+const link=s=>s.url+'?utm_source=site&utm_medium=web&utm_campaign='+s.id;
+const tag=(s,cls,inner)=>s.url?`<a class="badge ${cls}" href="${link(s)}">${inner}</a>`:`<span class="badge off ${cls}" aria-label="${s.name}, coming soon">${inner}</span>`;
+// Google Play: the official badge artwork, unaltered. Steam: Valve's own logo artwork. Apple's badge is only allowed once the game is on sale, so a plain one in the same shape until then.
+const badge=s=>s.id==='play'?tag(s,'gp','<img src="img/google_play.png" alt="Get it on Google Play" width="188" height="56">')
+ :s.id==='steam'?tag(s,'st',`<small>${s.small}</small><img src="img/steam_logo.png" alt="Steam" width="70" height="21">`)
+ :tag(s,'ap',`<svg class="al" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><b><small>${s.small}</small><span>${s.name}</span></b>`);
+const cap={soon:'Coming soon',live:'Available now'};
+const store=s=>`<div class="store">${badge(s)}<i class="${s.status!=='soon'?'on':''}">${cap[s.status]}</i></div>`;
+document.getElementById('heroStores').innerHTML=ordered.map(store).join('');
+const ico=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const PATH={apple:'M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701',android:'M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z',steam:'M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z'};
+// Phones show only their own store's badge, so the other stores follow as buttons with their icons.
+const plat={ios:['apple','iOS'],play:['android','Android'],steam:['steam','Steam']};
+document.getElementById('heroPlats').innerHTML='<span class="lbl">Also coming to</span>'+ordered.slice(1).map(s=>`<li><a href="${s.url?link(s):'#play'}">${ico(PATH[plat[s.id][0]])}${plat[s.id][1]}</a></li>`).join('');
+const dock=document.getElementById('dock');
+dock.innerHTML=ordered[0].url?badge(ordered[0]):'';
+const dockWatch=new IntersectionObserver(([e])=>dock.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0));
+dockWatch.observe(document.getElementById('heroStores'));
+const label={live:'Available now',soon:'Coming soon'};
+document.getElementById('plat').innerHTML=ordered.map(s=>`<div class="p rv ${s.os===mine?'mine':''}"><span class="chip ${s.status!=='soon'?'on':''}">${label[s.status]}${s.os===mine?' \u00b7 your device':''}</span><h3>${s.plat}</h3><p class="what">${s.what}</p>${badge(s)}</div>`).join('');
+
+const shots=[
+ ['shot_5','Day one at <b>Ever After</b>'],
+ ['shot_1','Interview <b>trolls</b>, and worse'],
+ ['shot_7','Find an <b>ordinary</b> candidate for a non-ordinary job']
+];
+const track=document.getElementById('track');
+track.innerHTML=shots.map(([f,c])=>`<figure><div class="frame"><img class="zoom" src="img/${f}.webp" alt="${c.replace(/<\/?b>/g,'')}" loading="lazy" width="1280" height="720"></div><figcaption>${c}</figcaption></figure>`).join('');
+
+
+
+// ---- Hero: the game's living title screen, ported from scripts/ui/menu_life.gd (8 frames a second, whole pixels)
+const cv=document.getElementById('scene'),g=cv.getContext('2d');g.imageSmoothingEnabled=false;
+const load=n=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='img/'+n+'.png'});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1));
+const CHIMNEY=[298,76],CAUL=[359,281,20],MEAD=[[232,288,110,50],[470,214,150,110]],EYES=[[502,232],[578,226],[541,247]],OWL=[566,46],WOLF=[566-34,282-37],MOON=[446,81];
+const BREW=['#d8ffb0','#8ff06a','#4fbf4a'],LEAF=['#7a4a1a','#b86f1f','#8a3a1c','#5e4229'];
+let A={},t=0,tick=0,gust=0,gt=-1,nextGust=R(4,9),smoke=[],bubbles=[],flies=[],leaves=[],sparks=[],eyes=EYES.map(e=>({p:e,c:0,n:RI(8,60)}));
+let witchX=-100,nextWitch=3,star=null,nextStar=R(6,14),owlBlink=0,wolf={s:0,k:0,next:6},paused=false,visible=true,timer=null;
+const puff=()=>({x:CHIMNEY[0]+R(-3,3),y:CHIMNEY[1],a:0,life:RI(56,76),ph:R(0,6.28)});
+for(let i=0;i<22;i++){const p=puff();p.a=RI(0,p.life-1);for(let k=0;k<p.a;k++)movePuff(p);smoke.push(p)}
+for(let i=0;i<12;i++){const m=MEAD[i%2];flies.push({x:m[0]+RI(0,m[2]),y:m[1]+RI(0,m[3]),ph:RI(0,23),m})}
+function movePuff(p){const rise=.9-.4*Math.min(1,p.a/60);p.x+=.25+gust*1.6+.45*Math.sin(p.a*.25+p.ph);p.y-=rise}
+function tickScene(dt){
+ t+=dt;tick++;
+ nextGust-=dt;if(gt<0&&nextGust<=0){gt=0;nextGust=R(7,16)}
+ if(gt>=0){gt+=dt;gust=Math.sin(Math.PI*Math.min(1,gt/4));if(gt>=4){gt=-1;gust=0}}
+ if(gust>.3&&leaves.length<10&&Math.random()<gust*.5)leaves.push(Math.random()<.5?{x:-2,y:RI(120,320),vx:R(2,4),vy:R(-.5,.6),a:0}:{x:RI(10,110),y:RI(70,190),vx:R(2,4),vy:R(-.5,.6),a:0});
+ leaves.forEach(l=>{l.a++;l.x+=l.vx*(.4+gust);l.y+=l.vy+(l.a%4==0?1:0)-(l.a%6==3?1:0)});leaves=leaves.filter(l=>l.x<645&&l.y<362);
+ smoke.forEach((p,i)=>{p.a++;movePuff(p);if(p.a>=p.life)smoke[i]=puff()});
+ bubbles.forEach(b=>b.a++);bubbles=bubbles.filter(b=>b.a<b.life);if(bubbles.length<3&&Math.random()<.3)bubbles.push({x:CAUL[0]+RI(0,CAUL[2]),y:CAUL[1],a:0,life:RI(3,6)});
+ flies.forEach(f=>{f.ph=(f.ph+1)%24;if(Math.random()<.5){f.x=Math.min(f.m[0]+f.m[2],Math.max(f.m[0],f.x+RI(-1,1)));f.y=Math.min(f.m[1]+f.m[3],Math.max(f.m[1],f.y+RI(-1,1)))}});
+ eyes.forEach(e=>{if(e.c>0)e.c--;else if(tick>=e.n){e.c=Math.random()<.15?RI(40,140):1;e.n=tick+e.c+RI(24,70)}});
+ nextWitch-=dt;if(witchX<-40&&nextWitch<=0){witchX=660;nextWitch=R(18,34)}
+ if(witchX>=-40){witchX-=70*dt;const w=witchPos();sparks.push({x:w[0]+22,y:w[1]+10,a:0})}
+ sparks.forEach(s=>{s.a++;if(s.a%2==0)s.y++});sparks=sparks.filter(s=>s.a<7);
+ nextStar-=dt;if(nextStar<=0){nextStar=R(10,24);star={x:RI(120,600),y:RI(8,50),a:0}}else if(star){star.a++;star.x-=5;star.y+=2;if(star.a>6)star=null}
+ if(owlBlink>0)owlBlink--;else if(Math.random()<.03)owlBlink=2;
+ wolf.k++;
+ if(wolf.s==0){wolf.next-=dt;if(wolf.next<=0){wolf.s=1;wolf.k=0;wolf.next=R(24,44)}}
+ else if(wolf.s==1&&wolf.k>=4){wolf.s=2;wolf.k=0}else if(wolf.s==2&&wolf.k>=10){wolf.s=3;wolf.k=0}
+ else if(wolf.s==3&&wolf.k>=20){wolf.s=4;wolf.k=0}else if(wolf.s==4&&wolf.k>=10){wolf.s=5;wolf.k=0}else if(wolf.s==5&&wolf.k>=4){wolf.s=0}
+}
+const witchPos=()=>{const x=Math.floor(witchX);return[x,Math.round(64+(x-380)*.1+3*Math.sin(t*2.5))]};
+function px(x,y,c,a=1){g.globalAlpha=a;g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),1,1);g.globalAlpha=1}
+function draw(){
+ g.drawImage(A.scene,0,0);
+ if(star)for(let i=0;i<4;i++)px(star.x+i*2,star.y-i,'#eef3d8',1-i*.25);
+ if(A.bat)for(let i=0;i<2;i++){const an=t*.7+i*3.1,x=MOON[0]+Math.cos(an)*70,y=MOON[1]-10+Math.sin(an)*22;g.drawImage(A.bat,(tick+i)%2*9,0,9,5,Math.floor(x),Math.floor(y),9,5)}
+ if(witchX>=-40&&A.witch){const w=witchPos();g.drawImage(A.witch,(tick>>1)%2*24,0,24,12,w[0],w[1],24,12)}
+ sparks.forEach(s=>px(s.x,s.y,'#fee761',1-s.a/7));
+ if(A.front)g.drawImage(A.front,0,0);
+ smoke.forEach(p=>{const q=p.a/p.life,r=2+9*Math.sqrt(q),f=(1-q)*Math.min(1,p.a/3+.4),x=Math.floor(p.x),y=Math.floor(p.y);
+  [[1,1,r,'#6a6e88',.22],[0,0,r*.8,'#9599b2',.28],[-Math.round(r*.25),-Math.round(r*.3),r*.45,'#c3c6d8',.25]].forEach(([dx,dy,rr,c,a])=>{g.globalAlpha=a*f;g.fillStyle=c;g.beginPath();g.arc(x+dx,y+dy,rr,0,6.283);g.fill()})});
+ g.globalAlpha=1;
+ const gl=R(0,.1);g.globalCompositeOperation='lighter';g.fillStyle=`rgba(255,170,60,${gl})`;g.fillRect(405,143,17,23);g.fillRect(398,228,10,78);g.beginPath();g.arc(291,240,9,0,6.283);g.fill();g.globalCompositeOperation='source-over';
+ if(A.owl)g.drawImage(A.owl,owlBlink>0?20:0,0,20,25,OWL[0],OWL[1],20,25);
+ eyes.forEach(e=>{if(!e.c){px(e.p[0],e.p[1],'#ffd23f');px(e.p[0]+3,e.p[1],'#ffd23f')}});
+ if(wolf.s&&A.wolf){const a=wolf.s==1?(wolf.k+1)/4:wolf.s==5?1-(wolf.k+1)/4:1;g.globalAlpha=Math.max(0,a);g.drawImage(A.wolf,wolf.s==3?34:0,0,34,37,WOLF[0],WOLF[1],34,37);g.globalAlpha=1}
+ flies.forEach(f=>{const on=f.ph<12;px(f.x,f.y,on?'#fee761':'#8a7a2a',on?1:.6)});
+ bubbles.forEach(b=>px(b.x,b.y-Math.floor(b.a/2),BREW[b.a%3]));
+ leaves.forEach((l,i)=>px(l.x,l.y,LEAF[i%4]));
+}
+const run=()=>{clearInterval(timer);timer=null;if(!paused&&visible&&!reduce.matches&&!document.hidden)timer=setInterval(()=>{tickScene(.125);draw()},125)};
+Promise.all(['scene','m_front','m_owl','m_bat','m_witch','m_wolf'].map(load)).then(([scene,front,owl,bat,witch,wolfI])=>{
+ if(!scene){cv.remove();return}
+ A={scene,front,owl,bat,witch,wolf:wolfI};draw();run();document.getElementById('start').style.backgroundImage='none';
+});
+const heroWatch=new IntersectionObserver(([e])=>{visible=e.isIntersecting;run()});heroWatch.observe(cv);
+document.addEventListener('visibilitychange',run);reduce.addEventListener('change',run);
+// ---- Screenshot lightbox, morphing with a view transition where supported
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');
+const vt=f=>document.startViewTransition&&!reduce.matches?document.startViewTransition(f):f();
+let from=null;
+track.addEventListener('click',e=>{const im=e.target.closest('img.zoom');if(!im)return;from=im;im.style.viewTransitionName='shot';
+ vt(()=>{im.style.viewTransitionName='';lbimg.src=im.src;lbimg.alt=im.alt;lbimg.style.viewTransitionName='shot';lb.showModal()})});
+const closeLb=()=>vt(()=>{lb.close();lbimg.style.viewTransitionName='';if(from)from.style.viewTransitionName='shot'});
+document.getElementById('lbx').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+lb.addEventListener('close',()=>{setTimeout(()=>{if(from)from.style.viewTransitionName=''},400)});
+
+
+}
+</script>
+</body>
+</html>

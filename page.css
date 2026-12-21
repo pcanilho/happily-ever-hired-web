@@ -1,0 +1,33 @@
+:root{color-scheme:dark;--night:#16132a;--deep:#0e0c1c;--plum:#261f42;--paper:#f0e4c8;--ink:#231c2c;--moon:#efe8d2;--brew:#8fe05a;--gold:#f2b63c;--mute:#bdb4d2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--moon);font:17px/1.65 Alegreya,Georgia,serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brew)}
+h1,h2{font-family:"Jersey 10",Silkscreen,monospace;font-weight:400;line-height:1.05;color:var(--paper);margin:0}
+h1{font-size:clamp(40px,6vw,60px)}
+h2{font-size:30px;margin:40px 0 10px}
+p,ul{margin:0 0 14px}
+li{margin-bottom:8px}
+:focus-visible{outline:3px solid var(--brew);outline-offset:3px}
+.top{position:sticky;top:0;z-index:5;background:rgb(14 12 28/.94);border-bottom:1px solid #2d2750}
+.top div{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px)}
+.brand{min-width:0;display:flex;align-items:center;gap:10px;font:24px/1 "Jersey 10",monospace;text-decoration:none;color:var(--paper);white-space:nowrap}
+.brand img{flex:none;width:40px;height:40px;border-radius:50%;image-rendering:pixelated;background:#1c2a52}
+.back{margin-left:auto;text-decoration:none;color:#10200a;background:var(--brew);font-weight:600;padding:10px 16px;border-radius:6px;box-shadow:0 3px 0 #4c8a27;white-space:nowrap}
+.head{padding:clamp(32px,5vw,64px) max(5vw,16px) 28px;background:linear-gradient(0deg,var(--night) 10%,rgb(22 19 42/.55)),url(img/scene.png) 50% 70%/cover;image-rendering:pixelated}
+.head>*{max-width:760px;margin-inline:auto;image-rendering:auto}
+.head p{color:var(--mute);margin-top:12px}
+main{max-width:760px;margin:auto;padding:8px max(5vw,16px) 64px}
+.tldr{background:var(--paper);color:var(--ink);border-radius:10px;padding:20px 22px;font-size:18px}
+.tldr ul{margin:0;padding-left:20px}
+.tldr li::marker{color:#3d7a1f}
+.mail{display:inline-block;background:var(--plum);color:var(--paper);padding:2px 8px;border-radius:4px;font-weight:600}
+details{border-bottom:1px solid #2d2750}
+summary{cursor:pointer;padding:14px 0;font-weight:600;font-size:18px;color:var(--paper);min-height:44px}
+details p{color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+footer{background:var(--deep);padding:24px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid #2d2750}
+footer div{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{color:var(--mute);padding:10px 0}
+@media(max-width:430px){.brand{font-size:20px;gap:8px}.back{font-size:15px;padding:10px 12px}}
+@media(max-width:350px){.brand span{display:none}}
