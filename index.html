@@ -294,12 +294,15 @@ const load=n=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerro
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const R=(a,b)=>a+Math.random()*(b-a),RI=(a,b)=>Math.floor(R(a,b+1));
 const CHIMNEY=[298,76],CAUL=[359,281,20],MEAD=[[232,288,110,50],[470,214,150,110]],EYES=[[502,232],[578,226],[541,247]],OWL=[566,46],WOLF=[566-34,282-37],MOON=[446,81];
+const FUME=['#cdeed8','#8fc4a4'],FUMES=[[365,0,1],[371,2.1,1.3],[376,4.2,.8]],FUME_Y=279; // cauldron fumes: light, body; streams [x, phase, width]
 const BREW=['#d8ffb0','#8ff06a','#4fbf4a'],LEAF=['#7a4a1a','#b86f1f','#8a3a1c','#5e4229'];
-let A={},t=0,tick=0,gust=0,gt=-1,nextGust=R(4,9),smoke=[],bubbles=[],flies=[],leaves=[],sparks=[],eyes=EYES.map(e=>({p:e,c:0,n:RI(8,60)}));
+let A={},t=0,tick=0,gust=0,gt=-1,nextGust=R(4,9),smoke=[],fumes=[],bubbles=[],flies=[],leaves=[],sparks=[],eyes=EYES.map(e=>({p:e,c:0,n:RI(8,60)}));
 let witchX=-100,nextWitch=3,star=null,nextStar=R(6,14),owlBlink=0,wolf={s:0,k:0,next:6},paused=false,visible=true,timer=null;
 const puff=()=>({x:CHIMNEY[0]+R(-3,3),y:CHIMNEY[1],a:0,life:RI(56,76),ph:R(0,6.28)});
 for(let i=0;i<22;i++){const p=puff();p.a=RI(0,p.life-1);for(let k=0;k<p.a;k++)movePuff(p);smoke.push(p)}
 for(let i=0;i<12;i++){const m=MEAD[i%2];flies.push({x:m[0]+RI(0,m[2]),y:m[1]+RI(0,m[3]),ph:RI(0,23),m})}
+function tickFumes(){fumes.forEach(w=>{w.a++;w.dx+=.04+gust*.6});fumes=fumes.filter(w=>w.a<w.life);FUMES.forEach((_,s)=>{if(Math.random()<.8)fumes.push({s,a:0,life:RI(22,34),dx:0})})}
+for(let i=0;i<40;i++)tickFumes();
 function movePuff(p){const rise=.9-.4*Math.min(1,p.a/60);p.x+=.25+gust*1.6+.45*Math.sin(p.a*.25+p.ph);p.y-=rise}
 function tickScene(dt){
  t+=dt;tick++;
@@ -308,6 +311,7 @@ function tickScene(dt){
  if(gust>.3&&leaves.length<10&&Math.random()<gust*.5)leaves.push(Math.random()<.5?{x:-2,y:RI(120,320),vx:R(2,4),vy:R(-.5,.6),a:0}:{x:RI(10,110),y:RI(70,190),vx:R(2,4),vy:R(-.5,.6),a:0});
  leaves.forEach(l=>{l.a++;l.x+=l.vx*(.4+gust);l.y+=l.vy+(l.a%4==0?1:0)-(l.a%6==3?1:0)});leaves=leaves.filter(l=>l.x<645&&l.y<362);
  smoke.forEach((p,i)=>{p.a++;movePuff(p);if(p.a>=p.life)smoke[i]=puff()});
+ tickFumes();
  bubbles.forEach(b=>b.a++);bubbles=bubbles.filter(b=>b.a<b.life);if(bubbles.length<3&&Math.random()<.3)bubbles.push({x:CAUL[0]+RI(0,CAUL[2]),y:CAUL[1],a:0,life:RI(3,6)});
  flies.forEach(f=>{f.ph=(f.ph+1)%24;if(Math.random()<.5){f.x=Math.min(f.m[0]+f.m[2],Math.max(f.m[0],f.x+RI(-1,1)));f.y=Math.min(f.m[1]+f.m[3],Math.max(f.m[1],f.y+RI(-1,1)))}});
  eyes.forEach(e=>{if(e.c>0)e.c--;else if(tick>=e.n){e.c=Math.random()<.15?RI(40,140):1;e.n=tick+e.c+RI(24,70)}});
@@ -339,6 +343,10 @@ function draw(){
  eyes.forEach(e=>{if(!e.c){px(e.p[0],e.p[1],'#ffd23f');px(e.p[0]+3,e.p[1],'#ffd23f')}});
  if(wolf.s&&A.wolf){const a=wolf.s==1?(wolf.k+1)/4:wolf.s==5?1-(wolf.k+1)/4:1;g.globalAlpha=Math.max(0,a);g.drawImage(A.wolf,wolf.s==3?34:0,0,34,37,WOLF[0],WOLF[1],34,37);g.globalAlpha=1}
  flies.forEach(f=>{const on=f.ph<12;px(f.x,f.y,on?'#fee761':'#8a7a2a',on?1:.6)});
+ fumes.forEach(w=>{const st=FUMES[w.s],q=w.a/w.life,r=.8+2.4*q,f=Math.pow(1-q,1.2)*Math.min(1,w.a/2+.3),
+  x=Math.floor(st[0]+w.dx+(.5+w.a*.11)*st[2]*Math.sin(w.a*.32-tick*.22+st[1])),y=Math.floor(FUME_Y-w.a*.8);
+  [[r,FUME[1],.36],[Math.max(.6,r*.5),FUME[0],.34]].forEach(([rr,c,a])=>{g.globalAlpha=a*f;g.fillStyle=c;g.beginPath();g.arc(x,y,rr,0,6.283);g.fill()})});
+ g.globalAlpha=1;
  bubbles.forEach(b=>px(b.x,b.y-Math.floor(b.a/2),BREW[b.a%3]));
  leaves.forEach((l,i)=>px(l.x,l.y,LEAF[i%4]));
 }
