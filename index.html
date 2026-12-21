@@ -144,6 +144,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center}
 footer .fl{display:flex;flex-wrap:wrap;gap:6px 18px}
 footer .fl a{padding:10px 0;color:var(--mute)}
 footer .legal{flex-basis:100%;font-size:13px;line-height:1.5}
+footer .rating{flex-basis:100%;display:flex;align-items:center;gap:12px;margin:4px 0 0;font-size:15px}
+footer .rating img{width:40px;height:auto;flex:none}
 footer .made{display:flex;width:fit-content;margin-bottom:6px;align-items:center;gap:6px;color:inherit;text-decoration:underline;text-underline-offset:2px}
 footer .made img{width:18px;height:18px;flex:none}
 
@@ -180,6 +182,24 @@ dialog#lb img{width:100%;image-rendering:pixelated}
  @keyframes rv{from{opacity:0;transform:translateY(48px)}}
 }
 @media(max-width:700px){.hero canvas{inset:0 0 auto;height:400px;object-position:62% 0}.hero{background-image:none}}
+/* Storybook kit from the game (assets/ui/kit, PR 108): wood frames round parchment, wooden buttons */
+.frame,.group,dialog#lb{border:24px solid transparent;border-image:url(img/kit/frame.png) 24 round;border-radius:0;image-rendering:pixelated;background:#000}
+.frame{box-shadow:0 18px 40px rgb(0 0 0/.5);aspect-ratio:auto}
+.frame img{height:auto;aspect-ratio:16/9}
+.frame img,.group img{image-rendering:pixelated}
+.group{box-shadow:0 24px 50px rgb(0 0 0/.5);overflow:visible}
+.p{border:24px solid transparent;border-image:url(img/kit/frame.png) 24 fill round;border-radius:0;background:none;padding:6px;image-rendering:pixelated;color:var(--ink)}
+.p>*{image-rendering:auto}
+.p h3{color:#2b1d14}
+.p .what{color:#4a3a2c}
+.chip{background:#5b3a22;color:#f3e3bd;border-radius:2px}
+.chip.on{background:#3d6b1f;color:#f3f7e0}
+.p.mine{outline:none;filter:drop-shadow(0 0 8px rgb(143 224 90/.7))}
+.cta,.plats a{border-style:solid!important;border-width:10px!important;border-color:transparent!important;border-image:url(img/kit/button.png) 5 fill stretch!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#e8d9a0!important;image-rendering:pixelated}
+.cta{padding:2px 8px!important;font-weight:600}
+.plats a{padding:0 4px;min-height:40px}
+.cta:hover,.plats a:hover{border-image-source:url(img/kit/button_hover.png)!important}
+.cta:active,.plats a:active{border-image-source:url(img/kit/button_pressed.png)!important;color:#2b1d14!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -238,6 +258,7 @@ dialog#lb img{width:100%;image-rendering:pixelated}
 <div class="wrap">
 <a class="brand" href="#start"><img src="img/frog.png" alt="">Happily Ever Hired</a>
 <nav class="fl" aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="support.html">Support</a></nav>
+<p class="rating"><img src="img/pegi12.svg" alt="PEGI 12" width="40" height="49">Rated PEGI 12: suitable for ages 12 and up.</p>
 <p class="legal"><a class="made" href="https://berlenga.dev"><img src="img/berlenga.svg" alt="" width="18" height="18">Made with Berlenga</a>Apple, the App Store, iPhone, iPad and Mac are trademarks of Apple Inc. Google Play is a trademark of Google LLC. Steam is a trademark of Valve Corporation. Fairytale characters come from public domain tales.</p>
 </div>
 </footer>
