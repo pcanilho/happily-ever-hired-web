@@ -275,7 +275,7 @@ const stores=[
  {id:'steam',os:'desktop',small:'Coming soon to',name:'Steam',plat:'PC',what:'Coming soon to Steam. Wishlisting opens with the store page.',status:'soon',url:null}
 ];
 const ua=navigator.userAgent;
-const mine=/iPhone|iPad/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':'desktop';
+const mine=/iPhone|iPad|Macintosh/.test(ua)?'ios':/Android/.test(ua)?'android':'desktop'; // a Mac (and an iPad posing as one) gets the App Store
 // Phones get their own store first. Elsewhere the list order holds (Apple asks for its badge first in a row).
 const ordered=mine==='desktop'?stores:[...stores].sort((a,b)=>(b.os===mine)-(a.os===mine));
 const link=s=>s.url+'?utm_source=site&utm_medium=web&utm_campaign='+s.id;
