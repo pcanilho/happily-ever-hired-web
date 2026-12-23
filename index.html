@@ -200,6 +200,19 @@ dialog#lb img{width:100%;image-rendering:pixelated}
 .plats a{padding:0 4px;min-height:40px}
 .cta:hover,.plats a:hover{border-image-source:url(img/kit/button_hover.png)!important}
 .cta:active,.plats a:active{border-image-source:url(img/kit/button_pressed.png)!important;color:#2b1d14!important}
+/* trailer shorts: the horizontal cut on wide screens, the vertical one on phones held upright */
+.clip{margin:0}
+.clips{display:grid;grid-template-columns:1fr 1fr;gap:28px 22px}
+.vframe{border:24px solid transparent;border-image:url(img/kit/frame.png) 24 round;image-rendering:pixelated;background:#000;box-shadow:0 18px 40px rgb(0 0 0/.5)}
+.vframe video{display:block;width:100%;height:auto;background:#000;image-rendering:auto}
+.v-vertical{display:none!important}
+.clip figcaption{margin-top:12px;font:22px/1.1 "Jersey 10",monospace;color:var(--paper)}
+@media (max-width:820px) and (orientation:portrait){
+ .v-horizontal{display:none!important}.v-vertical{display:block!important}
+ .clips{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:10px}
+ .clip{flex:0 0 min(86%,420px);margin:0;scroll-snap-align:start}
+}
+@media (max-width:820px) and (orientation:landscape){.clips{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -224,6 +237,17 @@ dialog#lb img{width:100%;image-rendering:pixelated}
 <p class="pitch">Run the recruitment desk for fairytale folk. Match trolls, wolves and witches to impossible jobs before the rent ogre comes to collect.</p>
 <div class="stores" id="heroStores"></div>
 <ul class="plats" id="heroPlats" aria-label="Platforms"></ul>
+</div>
+</section>
+
+<section class="band" id="watch">
+<div class="wrap">
+<h2 class="rv">Watch</h2>
+<p class="lede rv">Two short clips from the game. Sound on.</p>
+<div class="clips">
+<figure class="clip"><div class="vframe"><video class="v-horizontal" controls playsinline preload="none" poster="video/short1_horizontal.webp" width="1920" height="1080"><source src="video/short1_horizontal.webm" type="video/webm"><source src="video/short1_horizontal.mp4" type="video/mp4"></video><video class="v-vertical" controls playsinline preload="none" poster="video/short1_vertical.webp" width="1080" height="1920"><source src="video/short1_vertical.webm" type="video/webm"><source src="video/short1_vertical.mp4" type="video/mp4"></video></div><figcaption>The Big Bad Wolf wants a job</figcaption></figure>
+<figure class="clip"><div class="vframe"><video class="v-horizontal" controls playsinline preload="none" poster="video/short4_horizontal.webp" width="1920" height="1080"><source src="video/short4_horizontal.webm" type="video/webm"><source src="video/short4_horizontal.mp4" type="video/mp4"></video><video class="v-vertical" controls playsinline preload="none" poster="video/short4_vertical.webp" width="1080" height="1920"><source src="video/short4_vertical.webm" type="video/webm"><source src="video/short4_vertical.mp4" type="video/mp4"></video></div><figcaption>A week at the agency</figcaption></figure>
+</div>
 </div>
 </section>
 
@@ -390,6 +414,13 @@ lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 lb.addEventListener('close',()=>{setTimeout(()=>{if(from)from.style.viewTransitionName=''},400)});
 
 
+}
+
+// Trailer shorts: one plays at a time, and the hidden cut stops when the screen turns.
+{
+const vids=[...document.querySelectorAll('.clips video')];
+vids.forEach(v=>v.addEventListener('play',()=>vids.forEach(o=>{if(o!==v)o.pause()})));
+matchMedia('(max-width:820px) and (orientation:portrait)').addEventListener('change',()=>vids.forEach(v=>v.pause()));
 }
 </script>
 </body>
