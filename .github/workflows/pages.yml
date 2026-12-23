@@ -26,7 +26,7 @@ jobs:
       - name: Collect the site
         run: |
           mkdir _site
-          cp -r index.html privacy.html support.html page.css img CNAME .nojekyll _site/
+          cp -r index.html privacy.html support.html page.css img video CNAME .nojekyll _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
