@@ -207,6 +207,8 @@ dialog#lb img{width:100%;image-rendering:pixelated}
 .vframe video{display:block;width:100%;height:auto;background:#000;image-rendering:auto}
 .v-vertical{display:none!important}
 h2 .snd{width:.62em;height:.62em;fill:var(--gold);color:var(--gold);vertical-align:middle;margin-left:.15em;position:relative;top:-.05em}
+.p .beta{font-size:15px;color:#4a3a2c;margin:0;border-top:1px dashed #b49a6e;padding-top:10px}
+.p .beta a{color:#6b2d12;font-weight:600}
 .clipnote{margin-top:20px;font-size:15px;color:var(--mute)}
 .clip figcaption{margin-top:12px;font:22px/1.1 "Jersey 10",monospace;color:var(--paper)}
 @media (max-width:820px) and (orientation:portrait){
@@ -296,8 +298,8 @@ h2 .snd{width:.62em;height:.62em;fill:var(--gold);color:var(--gold);vertical-ali
 {
 // One list drives every store button. status: live | soon. A store with no url yet shows its badge without a link.
 const stores=[
- {id:'ios',os:'ios',small:'Coming soon to the',name:'App Store',plat:'iPhone, iPad and Mac',what:'Coming soon to the App Store.',status:'soon',url:null},
- {id:'play',os:'android',small:'Coming soon to',name:'Google Play',plat:'Android',what:'Phones and tablets. Coming soon to Google Play.',status:'soon',url:null},
+ {id:'ios',os:'ios',small:'Coming soon to the',name:'App Store',plat:'iPhone, iPad and Mac',what:'Coming soon to the App Store.',status:'soon',url:null,beta:{url:'https://testflight.apple.com/join/3He3esa6',app:'TestFlight'}},
+ {id:'play',os:'android',small:'Coming soon to',name:'Google Play',plat:'Android',what:'Phones and tablets. Coming soon to Google Play.',status:'soon',url:null,beta:{url:'https://play.google.com/apps/internaltest/4701579191754027981',app:'Google Play testing'}},
  {id:'steam',os:'desktop',small:'Coming soon to',name:'Steam',plat:'PC',what:'Coming soon to Steam. Wishlisting opens with the store page.',status:'soon',url:null}
 ];
 const ua=navigator.userAgent;
@@ -323,7 +325,7 @@ dock.innerHTML=ordered[0].url?badge(ordered[0]):'';
 const dockWatch=new IntersectionObserver(([e])=>dock.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0));
 dockWatch.observe(document.getElementById('heroStores'));
 const label={live:'Available now',soon:'Coming soon'};
-document.getElementById('plat').innerHTML=ordered.map(s=>`<div class="p rv ${s.os===mine?'mine':''}"><span class="chip ${s.status!=='soon'?'on':''}">${label[s.status]}${s.os===mine?' \u00b7 your device':''}</span><h3>${s.plat}</h3><p class="what">${s.what}</p>${badge(s)}</div>`).join('');
+document.getElementById('plat').innerHTML=ordered.map(s=>`<div class="p rv ${s.os===mine?'mine':''}"><span class="chip ${s.status!=='soon'?'on':''}">${label[s.status]}${s.os===mine?' \u00b7 your device':''}</span><h3>${s.plat}</h3><p class="what">${s.what}</p>${badge(s)}${s.beta?`<p class="beta">Testing is by invitation only. Invited testers: <a href="${s.beta.url}" rel="noopener">open your invite in ${s.beta.app}</a></p>`:''}</div>`).join('');
 
 const shots=[
  ['shot_5','Day one at <b>Ever After</b>'],
